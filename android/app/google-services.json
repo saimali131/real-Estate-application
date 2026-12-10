@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "802130344969",
+    "project_id": "real-estate-figma",
+    "storage_bucket": "real-estate-figma.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:802130344969:android:fb7acb0c44a2bb0dc80cd8",
+        "android_client_info": {
+          "package_name": "com.example.real_estate_application"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "802130344969-nflfc9l40jngoii1nli8ct2fta69b7au.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.real_estate_application",
+            "certificate_hash": "a948257c3dbaf39521045425774efd7a1c4549a7"
+          }
+        },
+        {
+          "client_id": "802130344969-ie59bakpccmc44sn6cv0ar83dg4ukrc9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPb8vawhyTZ_IgRVdKUlHFFOyQ48SY8eQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "802130344969-ie59bakpccmc44sn6cv0ar83dg4ukrc9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:802130344969:android:c897e46a36f86b7cc80cd8",
+        "android_client_info": {
+          "package_name": "com.example.real_estate_figma"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "802130344969-ie59bakpccmc44sn6cv0ar83dg4ukrc9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPb8vawhyTZ_IgRVdKUlHFFOyQ48SY8eQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "802130344969-ie59bakpccmc44sn6cv0ar83dg4ukrc9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
