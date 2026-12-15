@@ -1,12 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:real_estate_application/Screens/home_screen.dart';
+import 'package:flutter/services.dart';
+import 'package:real_estate_application/Screens/bottom_nav_bar.dart';
 import 'package:real_estate_application/Screens/start_screen.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
@@ -19,6 +21,10 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Real Estate App',
       debugShowCheckedModeBanner: false,
+      builder: (context, child) {
+        SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+        return child!;
+      },
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
@@ -54,10 +60,10 @@ class AuthGate extends StatelessWidget {
         }
 
         if (snapshot.hasData) {
-          return const HomeScreen();
+          return BottomNavBar();
         }
 
-        return const StartScreen();
+        return StartScreen();
       },
     );
   }
