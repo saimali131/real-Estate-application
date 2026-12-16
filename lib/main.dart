@@ -13,18 +13,41 @@ Future<void> main() async {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
+  void _hideBars() {
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _hideBars());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _hideBars();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Real Estate App',
       debugShowCheckedModeBanner: false,
-      builder: (context, child) {
-        SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-        return child!;
-      },
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
@@ -34,9 +57,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-/// Decides the first screen:
-/// - signed in (email OR Google) -> HomeScreen
-/// - signed out -> StartScreen (which leads to Sign In / Register)
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:real_estate_application/Screens/home_screen.dart';
-import 'package:real_estate_application/Screens/start_Screen4.dart';
+import 'package:real_estate_application/Screens/profile_screen.dart';
 import 'package:real_estate_application/Screens/start_screen2.dart';
 import 'package:real_estate_application/Screens/start_screen3.dart';
 
@@ -17,7 +17,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
     HomeScreen(),
     StartScreen2(),
     StartScreen3(),
-    StartScreen4(),
+    ProfileScreen()
   ];
   @override
   Widget build(BuildContext context) {

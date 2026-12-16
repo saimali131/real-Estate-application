@@ -94,32 +94,38 @@ class TermsAndServicesScreen extends StatelessWidget {
                       "You must give correct information and keep your password safe. You are responsible for everything done with your account.",
                     ),
 
-                    heading("3. Property Listings"),
+                    heading("3. Commission rate on every sale"),
+                    body("After selling any kind of property user have to gave 1% of total ammount"),
+
+                    heading("4. commission on rental property"),
+                    body("After giving any property on rent user have to gave 5% of rent only one time"),
+
+                    heading("5. Property Listings"),
                     body(
                       "Listings must be true and accurate, including price, location and photos. False or misleading listings can be removed.",
                     ),
 
-                    heading("4. Buying and Renting"),
+                    heading("6. Buying and Renting"),
                     body(
                       "This app only connects buyers, sellers and renters. Always check documents and ownership yourself before any payment.",
                     ),
 
-                    heading("5. Not Allowed"),
+                    heading("7. Not Allowed"),
                     body(
                       "Do not post fake listings, pretend to be someone else, or bother other users.",
                     ),
 
-                    heading("6. Privacy"),
+                    heading("8. Privacy"),
                     body(
                       "We save your name and email only to run your account. We do not sell your information.",
                     ),
 
-                    heading("7. Account Removal"),
+                    heading("9. Account Removal"),
                     body(
                       "We can delete accounts that break these rules. You can stop using the app at any time.",
                     ),
 
-                    heading("8. Changes"),
+                    heading("10. Changes"),
                     body(
                       "We may update these terms. If you keep using the app, you accept the new terms.",
                     ),
