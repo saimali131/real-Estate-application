@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:real_estate_application/Screens/home_screen.dart';
 import 'package:real_estate_application/Screens/profile_screen.dart';
-import 'package:real_estate_application/Screens/start_screen2.dart';
+import 'package:real_estate_application/Screens/search_screen.dart';
 import 'package:real_estate_application/Screens/start_screen3.dart';
 
-class BottomNavBar extends StatefulWidget {
-  const BottomNavBar({super.key});
+class BottomNavBarScreen extends StatefulWidget {
+  const BottomNavBarScreen({super.key});
 
   @override
-  State<BottomNavBar> createState() => _BottomNavBarState();
+  State<BottomNavBarScreen> createState() => _BottomNavBarState();
 }
 
-class _BottomNavBarState extends State<BottomNavBar> {
+class _BottomNavBarState extends State<BottomNavBarScreen> {
   int currentIndex = 0;
   final List<Widget> screens = [
     HomeScreen(),
-    StartScreen2(),
+    SearchScreen(),
     StartScreen3(),
     ProfileScreen()
   ];

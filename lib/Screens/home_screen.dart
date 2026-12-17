@@ -591,13 +591,11 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // ---------- NAYA: state variables ----------
   final categories = ['ALL', 'Houses', 'Apparts', 'Villas'];
   int selectedCategory = 0; // 0 = ALL
   final Set<String> favorites =
-      {}; // favourite cards ki images yahan save hongi
+      {}; 
 
-  // controllers build ke bahar, taake setState par page reset na ho
   final topController = PageController(viewportFraction: 0.85);
   final bottomController = PageController(viewportFraction: 0.7);
 

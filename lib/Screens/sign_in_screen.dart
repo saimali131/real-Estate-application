@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:real_estate_application/Screens/bottom_nav_bar.dart';
 import 'package:real_estate_application/auth_service.dart'; // NEW
 import 'package:real_estate_application/Screens/login_in_screen.dart';
-import 'home_screen.dart'; // NEW (change the path if your file is elsewhere)
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -46,7 +46,7 @@ class _SignInScreenState extends State<SignInScreen> {
     if (result != null) {
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
+        MaterialPageRoute(builder: (_) => const BottomNavBarScreen()),
         (route) => false,
       );
     } else {
@@ -80,10 +80,9 @@ class _SignInScreenState extends State<SignInScreen> {
 
       showMessage("Welcome ${userCredential.user?.email ?? ''}");
 
-      // NEW: go to Home and clear old screens
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
+        MaterialPageRoute(builder: (_) => const BottomNavBarScreen()),
         (route) => false,
       );
     } on FirebaseAuthException catch (e) {
