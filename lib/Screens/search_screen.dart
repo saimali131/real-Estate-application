@@ -139,13 +139,12 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           ),
           Positioned(
-            top: height*0.3,
-            left:  width *0.1,
-            right: width*0.1,
-            bottom: height*0.1,
-            child: SingleChildScrollView(child: Container(
-              
-            )))
+            top: height * 0.5,
+            left: width * 0.1,
+            right: width * 0.1,
+            bottom: height * 0.1,
+            child: SingleChildScrollView(child: Container(color: Colors.black)),
+          ),
         ],
       ),
     );

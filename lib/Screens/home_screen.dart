@@ -1,587 +1,6 @@
-// import 'package:flutter/material.dart';
-// import 'package:firebase_auth/firebase_auth.dart';
-// import 'package:cloud_firestore/cloud_firestore.dart';
-
-// class HomeScreen extends StatelessWidget {
-//   const HomeScreen({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     final media = MediaQuery.of(context);
-//     final height = media.size.height;
-//     final width = media.size.width;
-
-//     final uid = FirebaseAuth.instance.currentUser?.uid;
-//     final List<Map<String, dynamic>> Cards = [
-//       {
-//         'image': 'images/imgS6.jpg',
-//         'title': 'Sky Apartment',
-//         'subtitle': 'Bahawalpur',
-//         'price': '\$290/month',
-//         'icon': Icons.location_on,
-//       },
-//       {
-//         'image': 'images/imgS7.jpg',
-//         'title': 'Sky Apartment',
-//         'subtitle': 'Bahawalpur',
-//         'price': '\$290/month',
-//         'icon': Icons.location_on,
-//       },
-//       {
-//         'image': 'images/imgS8.jpg',
-//         'title': 'Sky Apartment',
-//         'subtitle': 'Bahawalpur',
-//         'price': '\$290/month',
-//         'icon': Icons.location_on,
-//       },
-//     ];
-//     final List<Map<String, dynamic>> undercards = [
-//       {
-//         'image': 'images/imgS3.jpg',
-//         'title': 'Sky Apartment',
-//         'subtitle': 'Bahawalpur',
-//         'price': '\$540/month',
-//         'icon': Icons.location_on,
-//         'rating': '⭐ 4.7',
-//       },
-//       {
-//         'image': 'images/imgS4.jpg',
-//         'title': 'Sky Apartment',
-//         'subtitle': 'Bahawalpur',
-//         'price': '\190/month',
-//         'icon': Icons.location_on,
-//         'rating': '⭐ 4.5',
-//       },
-//       {
-//         'image': 'images/imgS5.jpg',
-//         'title': 'Sky Apartment',
-//         'subtitle': 'Bahawalpur',
-//         'price': '\$320/month',
-//         'icon': Icons.location_on,
-//         'rating': '⭐ 3.9',
-//       },
-//     ];
-//     return Scaffold(
-//       body: Stack(
-//         children: [
-//           Positioned(
-//             top: height * 0.13,
-//             left: width * 0.04,
-//             child: uid == null
-//                 ? const SizedBox.shrink()
-//                 : FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-//                     future: FirebaseFirestore.instance
-//                         .collection('users')
-//                         .doc(uid)
-//                         .get(),
-//                     builder: (context, snapshot) {
-//                       final name = snapshot.data?.data()?['name'] ?? '';
-//                       return Text.rich(
-//                         TextSpan(
-//                           text: "Hello, $name\n",
-//                           style: const TextStyle(
-//                             fontSize: 26,
-//                             fontWeight: FontWeight.w700,
-//                           ),
-//                           children: const [
-//                             TextSpan(
-//                               text: "Let's start exploring",
-//                               style: TextStyle(
-//                                 fontSize: 26,
-//                                 fontWeight: FontWeight.w800,
-//                                 color: Color.fromARGB(255, 29, 110, 71),
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                       );
-//                     },
-//                   ),
-//           ),
-//           Positioned(
-//             top: height * 0.05,
-//             left: width * 0.03,
-//             child: Container(
-//               height: height * 0.05,
-//               width: width * 0.47,
-//               decoration: BoxDecoration(
-//                 border: Border.all(color: Colors.black),
-//                 borderRadius: BorderRadius.circular(20),
-//               ),
-//               child: Row(
-//                 children: [
-//                   Icon(
-//                     Icons.location_on,
-//                     color: const Color.fromARGB(255, 96, 112, 97),
-//                   ),
-//                   SizedBox(
-//                     width: width * 0.28, // media query
-//                     child: Text(
-//                       "  Bahwalpur, PAK..",
-//                       maxLines: 1, // naya
-//                       overflow: TextOverflow.ellipsis, // naya
-//                       style: TextStyle(
-//                         fontSize: width * 0.035, // naya
-//                         fontWeight: FontWeight(500),
-//                         color: const Color.fromARGB(255, 96, 112, 97),
-//                       ),
-//                     ),
-//                   ),
-//                   Icon(Icons.arrow_drop_down),
-//                 ],
-//               ),
-//             ),
-//           ),
-//           Positioned(
-//             top: height * 0.05,
-//             left: width * 0.72,
-//             child: Container(
-//               height: height * 0.05,
-//               width: width * 0.1,
-//               decoration: BoxDecoration(
-//                 border: Border.all(color: Colors.orangeAccent),
-//                 borderRadius: BorderRadius.circular(20),
-//               ),
-//               child: Icon(Icons.notifications),
-//             ),
-//           ),
-//           Positioned(
-//             top: height * 0.05,
-//             left: width * 0.85,
-//             child: GestureDetector(
-//               onTap: () {},
-//               child: Container(
-//                 height: height * 0.05,
-//                 width: width * 0.1,
-//                 decoration: BoxDecoration(
-//                   border: Border.all(color: Colors.black),
-//                   borderRadius: BorderRadius.circular(20),
-//                 ),
-//                 child: Icon(Icons.person),
-//               ),
-//             ),
-//           ),
-//           Positioned(
-//             top: height * 0.255,
-//             left: width * 0.09,
-//             child: Container(
-//               height: height * 0.05,
-//               width: width * 0.8,
-//               decoration: BoxDecoration(
-//                 border: Border.all(color: Colors.black),
-//                 borderRadius: BorderRadius.circular(20),
-//               ),
-//               child: Row(
-//                 children: [
-//                   Padding(
-//                     padding: EdgeInsetsGeometry.only(left: height * 0.01),
-//                     child: Icon(Icons.search),
-//                   ),
-//                   SizedBox(
-//                     width: width * 0.5, // media query
-//                     child: Text(
-//                       " Search houses, appartments etc..",
-//                       maxLines: 1, // naya
-//                       overflow: TextOverflow.ellipsis, // naya
-//                       style: TextStyle(
-//                         fontSize: width * 0.035, // naya
-//                         fontWeight: FontWeight(300),
-//                         color: const Color.fromARGB(255, 96, 112, 97),
-//                       ),
-//                     ),
-//                   ),
-//                   Spacer(),
-//                   Icon(Icons.mic),
-//                 ],
-//               ),
-//             ),
-//           ),
-//           Positioned(
-//             top: height * 0.32,
-//             left: width * 0.08,
-//             child: Container(
-//               height: height * 0.06,
-//               width: width * 0.18,
-//               decoration: BoxDecoration(
-//                 color: Colors.blueGrey,
-//                 border: Border.all(color: Colors.black),
-//                 borderRadius: BorderRadius.circular(20),
-//               ),
-//               child: Center(
-//                 child: Text(
-//                   "ALL",
-//                   style: TextStyle(
-//                     color: Colors.white,
-//                     fontWeight: FontWeight(500),
-//                   ),
-//                 ),
-//               ),
-//             ),
-//           ),
-//           Positioned(
-//             top: height * 0.32,
-//             left: width * 0.3,
-//             child: Container(
-//               height: height * 0.06,
-//               width: width * 0.18,
-//               decoration: BoxDecoration(
-//                 border: Border.all(color: Colors.black),
-//                 borderRadius: BorderRadius.circular(20),
-//               ),
-//               child: Center(
-//                 child: Text(
-//                   "Houses",
-//                   style: TextStyle(fontWeight: FontWeight(500)),
-//                 ),
-//               ),
-//             ),
-//           ),
-//           Positioned(
-//             top: height * 0.32,
-//             left: width * 0.522,
-//             child: Container(
-//               height: height * 0.06,
-//               width: width * 0.18,
-//               decoration: BoxDecoration(
-//                 border: Border.all(color: Colors.black),
-//                 borderRadius: BorderRadius.circular(20),
-//               ),
-//               child: Center(
-//                 child: Text(
-//                   "Apparts",
-//                   style: TextStyle(fontWeight: FontWeight(500)),
-//                 ),
-//               ),
-//             ),
-//           ),
-//           Positioned(
-//             top: height * 0.32,
-//             left: width * 0.75,
-//             child: Container(
-//               height: height * 0.06,
-//               width: width * 0.18,
-//               decoration: BoxDecoration(
-//                 border: Border.all(color: Colors.black),
-//                 borderRadius: BorderRadius.circular(20),
-//               ),
-//               child: Center(
-//                 child: Text(
-//                   "Villas",
-//                   style: TextStyle(fontWeight: FontWeight(500)),
-//                 ),
-//               ),
-//             ),
-//           ),
-//           Positioned(
-//             top: height * 0.42, // badla: pehle 0.3 tha
-//             left: 0,
-//             right: 0,
-//             height: height * 0.25, // badla: bottom: 0 hata kar height di
-//             child: PageView.builder(
-//               controller: PageController(viewportFraction: 0.85),
-//               scrollDirection: Axis.horizontal,
-//               itemCount: Cards.length,
-//               itemBuilder: (context, i) {
-//                 final Card = Cards[i];
-//                 return Container(
-//                   decoration: BoxDecoration(
-//                     borderRadius: BorderRadius.only(
-//                       topLeft: Radius.circular(30),
-//                       topRight: Radius.circular(30),
-//                       bottomRight: Radius.circular(30),
-//                     ),
-//                   ),
-//                   margin: EdgeInsets.symmetric(horizontal: width * 0.02),
-//                   child: ClipRRect(
-//                     borderRadius: BorderRadius.only(
-//                       topLeft: Radius.circular(28),
-//                       topRight: Radius.circular(28),
-//                       bottomRight: Radius.circular(28),
-//                     ),
-//                     child: Stack(
-//                       fit: StackFit.expand, // naya
-//                       children: [
-//                         // image (Positioned hata diya)
-//                         Image.asset(Card['image'] as String, fit: BoxFit.cover),
-//                         // halki dark layer taake text nazar aaye
-//                         Container(color: Colors.black.withOpacity(0.3)),
-//                         // favorite icon
-//                         Positioned(
-//                           top: height * 0.015,
-//                           right: width * 0.03,
-//                           child: CircleAvatar(
-//                             radius: width * 0.04,
-//                             backgroundColor: Colors.white,
-//                             child: Icon(
-//                               Icons.favorite_border,
-//                               size: width * 0.045,
-//                               color: Colors.red,
-//                             ),
-//                           ),
-//                         ),
-//                         // title + location icon + subtitle
-//                         Positioned(
-//                           top: height * 0.02,
-//                           left: width * 0.04,
-//                           right: width * 0.14,
-//                           child: Column(
-//                             crossAxisAlignment: CrossAxisAlignment.start,
-//                             children: [
-//                               Text(
-//                                 Card['title'] as String,
-//                                 maxLines: 1,
-//                                 overflow: TextOverflow.ellipsis,
-//                                 style: TextStyle(
-//                                   color: Colors.white,
-//                                   fontSize: width * 0.055,
-//                                   fontWeight: FontWeight.bold,
-//                                 ),
-//                               ),
-//                               Row(
-//                                 children: [
-//                                   Icon(
-//                                     Card['icon'] as IconData,
-//                                     color: Colors.white70,
-//                                     size: width * 0.04,
-//                                   ),
-//                                   Expanded(
-//                                     child: Text(
-//                                       Card['subtitle'] as String,
-//                                       maxLines: 1,
-//                                       overflow: TextOverflow.ellipsis,
-//                                       style: TextStyle(
-//                                         color: Colors.white70,
-//                                         fontSize: width * 0.033,
-//                                       ),
-//                                     ),
-//                                   ),
-//                                 ],
-//                               ),
-//                             ],
-//                           ),
-//                         ),
-//                         // price
-//                         Positioned(
-//                           bottom: height * 0.015,
-//                           right: width * 0.04,
-//                           child: Text(
-//                             Card['price'] as String,
-//                             style: TextStyle(
-//                               color: Colors.white,
-//                               fontSize: width * 0.045,
-//                               fontWeight: FontWeight.bold,
-//                             ),
-//                           ),
-//                         ),
-//                         // arrow button
-//                         Positioned(
-//                           bottom: 0,
-//                           left: 0,
-//                           child: Container(
-//                             width: width * 0.18,
-//                             height: height * 0.055,
-//                             decoration: BoxDecoration(
-//                               color: Color(0xFF1F4E6B),
-//                               borderRadius: BorderRadius.only(
-//                                 topRight: Radius.circular(24),
-//                               ),
-//                             ),
-//                             child: Icon(
-//                               Icons.arrow_forward,
-//                               color: Colors.white,
-//                             ),
-//                           ),
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                 );
-//               },
-//             ),
-//           ),
-//           Positioned(
-//             top: height * 0.44,
-//             left: width * 0.1,
-//             right: width * 0.1,
-//             bottom: 0,
-//             child: Row(
-//               children: [
-//                 Text(
-//                   "Featured Estates",
-//                   style: TextStyle(
-//                     color: Colors.blueGrey,
-//                     fontWeight: FontWeight(600),
-//                   ),
-//                 ),
-//                 Spacer(),
-//                 Text(
-//                   "Show all",
-//                   style: TextStyle(
-//                     color: Colors.blueGrey,
-//                     fontWeight: FontWeight(600),
-//                   ),
-//                 ),
-//               ],
-//             ),
-//           ),
-//           Positioned(
-//             top: height * 0.70, // badla: pehle 0.3 tha
-//             left: 0,
-//             right: 0,
-//             height: height * 0.22, // badla: bottom: 0 hata kar height di
-//             child: PageView.builder(
-//               controller: PageController(viewportFraction: 0.7),
-//               scrollDirection: Axis.horizontal,
-//               itemCount: undercards.length,
-//               itemBuilder: (context, i) {
-//                 final Card = undercards[i];
-//                 return Container(
-//                   decoration: BoxDecoration(
-//                     border: Border.all(
-//                       color: Colors.black,
-//                       width: width * 0.002,
-//                     ),
-//                     borderRadius: BorderRadius.circular(30),
-//                   ),
-//                   margin: EdgeInsets.symmetric(horizontal: width * 0.02),
-//                   child: ClipRRect(
-//                     borderRadius: BorderRadiusGeometry.circular(30),
-
-//                     child: Stack(
-//                       children: [
-//                         Positioned(
-//                           top: 0,
-//                           bottom: 0,
-//                           left: 0,
-//                           right: width * 0.35,
-//                           child: ClipRRect(
-//                             borderRadius: BorderRadius.circular(30),
-//                             child: Image.asset(
-//                               Card['image'] as String,
-//                               fit: BoxFit.cover,
-//                             ),
-//                           ),
-//                         ),
-
-//                         Positioned(
-//                           top: height * 0.015,
-//                           left: width * 0.02,
-//                           child: CircleAvatar(
-//                             radius: width * 0.04,
-//                             backgroundColor: const Color.fromARGB(
-//                               255,
-//                               146,
-//                               205,
-//                               129,
-//                             ),
-//                             child: Icon(
-//                               Icons.favorite,
-//                               size: width * 0.045,
-//                               color: Colors.white,
-//                             ),
-//                           ),
-//                         ),
-//                         // title + location icon + subtitle
-//                         Positioned(
-//                           top: height * 0.02,
-//                           left: width * 0.33,
-//                           right: width * 0.14,
-//                           child: Column(
-//                             crossAxisAlignment: CrossAxisAlignment.start,
-//                             children: [
-//                               Text(
-//                                 Card['title'] as String,
-//                                 maxLines: 1,
-//                                 overflow: TextOverflow.ellipsis,
-//                                 style: TextStyle(
-//                                   color: Colors.black,
-//                                   fontSize: width * 0.055,
-//                                   fontWeight: FontWeight.bold,
-//                                 ),
-//                               ),
-//                               Row(
-//                                 children: [
-//                                   Icon(
-//                                     Card['icon'] as IconData,
-//                                     color: Colors.black,
-//                                     size: width * 0.04,
-//                                   ),
-//                                   Expanded(
-//                                     child: Text(
-//                                       Card['subtitle'] as String,
-//                                       maxLines: 1,
-//                                       overflow: TextOverflow.ellipsis,
-//                                       style: TextStyle(
-//                                         color: Colors.black,
-//                                         fontSize: width * 0.033,
-//                                       ),
-//                                     ),
-//                                   ),
-//                                 ],
-//                               ),
-//                             ],
-//                           ),
-//                         ),
-//                         Positioned(
-//                           top: height * 0.080,
-//                           right: width * 0.2,
-//                           child: Text(
-//                             Card['rating'] as String,
-//                             style: TextStyle(
-//                               color: const Color.fromARGB(255, 70, 156, 62),
-//                               fontSize: width * 0.045,
-//                               fontWeight: FontWeight.bold,
-//                             ),
-//                           ),
-//                         ),
-//                         // price
-//                         Positioned(
-//                           bottom: height * 0.015,
-//                           right: width * 0.04,
-//                           child: Text(
-//                             Card['price'] as String,
-//                             style: TextStyle(
-//                               color: Colors.black,
-//                               fontSize: width * 0.045,
-//                               fontWeight: FontWeight.bold,
-//                             ),
-//                           ),
-//                         ),
-//                         // arrow button
-//                         Positioned(
-//                           bottom: height * 0.012,
-//                           left: width * 0.03,
-//                           child: Container(
-//                             width: width * 0.13,
-//                             height: height * 0.05,
-//                             decoration: BoxDecoration(
-//                               color: Color(0xFF1F4E6B),
-//                               borderRadius: BorderRadius.circular(16),
-//                             ),
-//                             child: Center(
-//                               child: Text(
-//                                 "Villa",
-//                                 style: TextStyle(color: Colors.white),
-//                               ),
-//                             ),
-//                           ),
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                 );
-//               },
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:real_estate_application/Screens/creat_post_screen.dart';
+import 'package:real_estate_application/Screens/my_posts.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -591,615 +10,475 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final categories = ['ALL', 'Houses', 'Apparts', 'Villas'];
-  int selectedCategory = 0; // 0 = ALL
-  final Set<String> favorites =
-      {}; 
+  int selectedTab = 0;
 
-  final topController = PageController(viewportFraction: 0.85);
-  final bottomController = PageController(viewportFraction: 0.7);
+  final List<Map<String, String>> properties = [
+    {
+      'image': 'images/imgS6.jpg',
+      'title': 'Sky Apartment',
+      'location': 'Bahawalpur, Pakistan',
+      'price': 'Rs. 1.5 Crore',
+      'status': 'For Sale',
+      'type': 'Apartment',
+    },
+    {
+      'image': 'images/imgS7.jpg',
+      'title': 'Luxury Family House',
+      'location': 'Multan, Pakistan',
+      'price': 'Rs. 2 Crore',
+      'status': 'For Sale',
+      'type': 'House',
+    },
+    {
+      'image': 'images/imgS8.jpg',
+      'title': 'Modern Villa',
+      'location': 'Lahore, Pakistan',
+      'price': 'Rs. 3 Crore',
+      'status': 'For Sale',
+      'type': 'Villa',
+    },
+    {
+      'image': 'images/imgS3.jpg',
+      'title': 'Family House',
+      'location': 'Bahawalpur, Pakistan',
+      'price': 'Rs. 90 Lac',
+      'status': 'Sold',
+      'type': 'House',
+    },
+  ];
 
-  // Firestore future ek hi baar banta hai, taake naam bar bar load na ho
-  Future<DocumentSnapshot<Map<String, dynamic>>>? userFuture;
-
-  @override
-  void initState() {
-    super.initState();
-    final uid = FirebaseAuth.instance.currentUser?.uid;
-    if (uid != null) {
-      userFuture = FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .get();
-    }
-  }
-
-  @override
-  void dispose() {
-    topController.dispose();
-    bottomController.dispose();
-    super.dispose();
-  }
-
-  // ---------- NAYA: favourite on/off ----------
-  void toggleFav(String id) {
-    final isAdding = !favorites.contains(id);
-    setState(() {
-      if (isAdding) {
-        favorites.add(id);
-      } else {
-        favorites.remove(id);
-      }
-    });
-    ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          isAdding ? 'Added to Favourites' : 'Removed from Favourites',
-        ),
-        duration: const Duration(seconds: 1),
-      ),
+  void openCreatePost() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const CreatPostScreen()),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final height = media.size.height;
     final width = media.size.width;
+    final height = media.size.height - media.padding.vertical;
 
-    final uid = FirebaseAuth.instance.currentUser?.uid;
-    final List<Map<String, dynamic>> Cards = [
-      {
-        'image': 'images/imgS6.jpg',
-        'title': 'Sky Apartment',
-        'subtitle': 'Bahawalpur',
-        'price': '\$290/month',
-        'icon': Icons.location_on,
-        'type': 'Houses',
-      },
-      {
-        'image': 'images/imgS7.jpg',
-        'title': 'Sky Apartment',
-        'subtitle': 'Bahawalpur',
-        'price': '\$290/month',
-        'icon': Icons.location_on,
-        'type': 'Apparts',
-      },
-      {
-        'image': 'images/imgS8.jpg',
-        'title': 'Sky Apartment',
-        'subtitle': 'Bahawalpur',
-        'price': '\$290/month',
-        'icon': Icons.location_on,
-        'type': 'Villas',
-      },
-    ];
-    final List<Map<String, dynamic>> undercards = [
-      {
-        'image': 'images/imgS3.jpg',
-        'title': 'Sky Apartment',
-        'subtitle': 'Bahawalpur',
-        'price': '\$540/month',
-        'icon': Icons.location_on,
-        'rating': '⭐ 4.7',
-        'type': 'Houses',
-      },
-      {
-        'image': 'images/imgS4.jpg',
-        'title': 'Sky Apartment',
-        'subtitle': 'Bahawalpur',
-        'price': '\$190/month',
-        'icon': Icons.location_on,
-        'rating': '⭐ 4.5',
-        'type': 'Apparts',
-      },
-      {
-        'image': 'images/imgS5.jpg',
-        'title': 'Sky Apartment',
-        'subtitle': 'Bahawalpur',
-        'price': '\$320/month',
-        'icon': Icons.location_on,
-        'rating': '⭐ 3.9',
-        'type': 'Villas',
-      },
-    ];
-
-    final filteredCards = selectedCategory == 0
-        ? Cards
-        : Cards.where(
-            (c) => c['type'] == categories[selectedCategory],
-          ).toList();
-
-    final filteredUnder = selectedCategory == 0
-        ? undercards
-        : undercards
-              .where((c) => c['type'] == categories[selectedCategory])
-              .toList();
+    final filteredProperties = properties.where((property) {
+      return selectedTab == 0
+          ? property['status'] == 'For Sale'
+          : property['status'] == 'Sold';
+    }).toList();
 
     return Scaffold(
-      body: Stack(
-        children: [
-          Positioned(
-            top: height * 0.13,
-            left: width * 0.04,
-            child: uid == null
-                ? const SizedBox.shrink()
-                : FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-                    future: userFuture, // badla: ab saved future use hota hai
-                    builder: (context, snapshot) {
-                      final name = snapshot.data?.data()?['name'] ?? '';
-                      return Text.rich(
-                        TextSpan(
-                          text: "Hello, $name\n",
-                          style: const TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w700,
+      backgroundColor: const Color(0xFFF5F7F5),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            // Greeting
+            Positioned(
+              top: height * 0.035,
+              left: width * 0.06,
+              right: width * 0.06,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'WELCOME ',
+                          style: TextStyle(
+                            color: Colors.blueGrey,
+                            fontSize: width * 0.032,
+                            letterSpacing: 2,
+                            fontWeight: FontWeight.bold,
                           ),
-                          children: const [
-                            TextSpan(
-                              text: "Let's start exploring",
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Find Your Dream Home',
+                          style: TextStyle(
+                            fontSize: width * 0.062,
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFF1D6E47),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // View Your Posts
+            Positioned(
+              top: height * 0.15,
+              left: width * 0.055,
+              right: width * 0.055,
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => MyPosts()),
+                  );
+                },
+                child: Container(
+                  height: height * 0.095,
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(18),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 10,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        height: width * 0.11,
+                        width: width * 0.11,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE8F2EC),
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                        child: const Icon(
+                          Icons.home_work_outlined,
+                          color: Color(0xFF1D6E47),
+                        ),
+                      ),
+                      SizedBox(width: width * 0.035),
+                      const Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'View Your Posts',
                               style: TextStyle(
-                                fontSize: 26,
-                                fontWeight: FontWeight.w800,
-                                color: Color.fromARGB(255, 29, 110, 71),
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF20382B),
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                            Text(
+                              'Manage your properties',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.blueGrey,
                               ),
                             ),
                           ],
                         ),
-                      );
-                    },
-                  ),
-          ),
-          Positioned(
-            top: height * 0.05,
-            left: width * 0.03,
-            child: Container(
-              height: height * 0.05,
-              width: width * 0.47,
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.black),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.location_on,
-                    color: const Color.fromARGB(255, 96, 112, 97),
-                  ),
-                  SizedBox(
-                    width: width * 0.28, // media query
-                    child: Text(
-                      "  Bahwalpur, PAK..",
-                      maxLines: 1, // naya
-                      overflow: TextOverflow.ellipsis, // naya
-                      style: TextStyle(
-                        fontSize: width * 0.035, // naya
-                        fontWeight: FontWeight(500),
-                        color: const Color.fromARGB(255, 96, 112, 97),
                       ),
+                      const Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        color: Color(0xFF1D6E47),
+                        size: 18,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            // Explore Properties
+            Positioned(
+              top: height * 0.275,
+              left: width * 0.055,
+              right: width * 0.055,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Explore Properties',
+                    style: TextStyle(
+                      fontSize: width * 0.052,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF20382B),
                     ),
                   ),
-                  Icon(Icons.arrow_drop_down),
+                  Text(
+                    '${filteredProperties.length} Properties',
+                    style: const TextStyle(
+                      color: Colors.blueGrey,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                    ),
+                  ),
                 ],
               ),
             ),
-          ),
-          Positioned(
-            top: height * 0.05,
-            left: width * 0.72,
-            child: Container(
-              height: height * 0.05,
-              width: width * 0.1,
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.orangeAccent),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Icon(Icons.notifications),
-            ),
-          ),
-          Positioned(
-            top: height * 0.05,
-            left: width * 0.85,
-            child: GestureDetector(
-              onTap: () {},
+
+            // For Sale and Sold Tabs
+            Positioned(
+              top: height * 0.335,
+              left: width * 0.055,
+              right: width * 0.055,
               child: Container(
-                height: height * 0.05,
-                width: width * 0.1,
+                padding: const EdgeInsets.all(5),
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.black),
-                  borderRadius: BorderRadius.circular(20),
+                  color: const Color(0xFFE8EDE9),
+                  borderRadius: BorderRadius.circular(15),
                 ),
-                child: Icon(Icons.person),
+                child: Row(
+                  children: [
+                    tabButton('For Sale/Rent', 0),
+                    tabButton('All Sold properties', 1),
+                  ],
+                ),
               ),
             ),
-          ),
-          Positioned(
-            top: height * 0.255,
-            left: width * 0.09,
-            child: Container(
-              height: height * 0.05,
-              width: width * 0.8,
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.black),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                children: [
-                  Padding(
-                    padding: EdgeInsetsGeometry.only(left: height * 0.01),
-                    child: Icon(Icons.search),
-                  ),
-                  SizedBox(
-                    width: width * 0.5, // media query
-                    child: Text(
-                      " Search houses, appartments etc..",
-                      maxLines: 1, // naya
-                      overflow: TextOverflow.ellipsis, // naya
-                      style: TextStyle(
-                        fontSize: width * 0.035, // naya
-                        fontWeight: FontWeight(300),
-                        color: const Color.fromARGB(255, 96, 112, 97),
-                      ),
-                    ),
-                  ),
-                  Spacer(),
-                  Icon(Icons.mic),
-                ],
-              ),
-            ),
-          ),
 
-          // ---------- NAYA: 4 chips ki jagah ek tappable row ----------
-          Positioned(
-            top: height * 0.32,
-            left: width * 0.08,
-            right: width * 0.07,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: List.generate(categories.length, (i) {
-                final isSelected = selectedCategory == i;
-                return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      selectedCategory = i; // chip ka number save
-                    });
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    height: height * 0.06,
-                    width: width * 0.18,
+            // Property Cards - Only This Part Scrolls
+            Positioned(
+              top: height * 0.405,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: ListView.builder(
+                padding: EdgeInsets.fromLTRB(
+                  width * 0.055,
+                  0,
+                  width * 0.055,
+                  100,
+                ),
+                itemCount: filteredProperties.length,
+                itemBuilder: (context, index) {
+                  final property = filteredProperties[index];
+
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 18),
                     decoration: BoxDecoration(
-                      color: isSelected ? Colors.blueGrey : Colors.transparent,
-                      border: Border.all(color: Colors.black),
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.05),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
-                    child: Center(
-                      child: Text(
-                        categories[i],
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Image
+                        Stack(
+                          children: [
+                            ClipRRect(
+                              borderRadius: const BorderRadius.vertical(
+                                top: Radius.circular(20),
+                              ),
+                              child: Image.asset(
+                                property['image']!,
+                                height: height * 0.22,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+
+                            Positioned(
+                              top: 12,
+                              left: 12,
+                              child: cardLabel(property['type']!),
+                            ),
+
+                            Positioned(
+                              top: 12,
+                              right: 12,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 13,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: property['status'] == 'Sold'
+                                      ? Colors.orange
+                                      : const Color(0xFF1D6E47),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  property['status']!,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        // Details
+                        Padding(
+                          padding: EdgeInsets.all(width * 0.04),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                property['title']!,
+                                style: TextStyle(
+                                  fontSize: width * 0.047,
+                                  fontWeight: FontWeight.bold,
+                                  color: const Color(0xFF20382B),
+                                ),
+                              ),
+
+                              const SizedBox(height: 9),
+
+                              Row(
+                                children: [
+                                  const Icon(
+                                    Icons.location_on_outlined,
+                                    size: 18,
+                                    color: Colors.blueGrey,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Expanded(
+                                    child: Text(
+                                      property['location']!,
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        color: Colors.blueGrey,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              const SizedBox(height: 13),
+                              const Divider(height: 1),
+                              const SizedBox(height: 12),
+
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  const Text(
+                                    'Property Price',
+                                    style: TextStyle(
+                                      color: Colors.blueGrey,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  Flexible(
+                                    child: Text(
+                                      property['price']!,
+                                      textAlign: TextAlign.end,
+                                      style: TextStyle(
+                                        fontSize: width * 0.043,
+                                        fontWeight: FontWeight.bold,
+                                        color: const Color(0xFF1D6E47),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            // Floating Create Post Button
+            Positioned(
+              right: width * 0.045,
+              bottom: 12,
+              child: GestureDetector(
+                onTap: openCreatePost,
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: width * 0.045,
+                    vertical: 13,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1D6E47),
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF1D6E47).withOpacity(0.3),
+                        blurRadius: 12,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.add, color: Colors.white, size: 25),
+                      const SizedBox(width: 7),
+                      Text(
+                        'Create Post',
                         style: TextStyle(
-                          color: isSelected ? Colors.white : Colors.black,
-                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
+                          fontSize: width * 0.04,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                    ),
-                  ),
-                );
-              }),
-            ),
-          ),
-
-          // ---------- Upar wala PageView ----------
-          Positioned(
-            top: height * 0.42, // badla: pehle 0.3 tha
-            left: 0,
-            right: 0,
-            height: height * 0.25, // badla: bottom: 0 hata kar height di
-            child: PageView.builder(
-              controller: topController, // badla
-              scrollDirection: Axis.horizontal,
-              itemCount: filteredCards.length, // badla
-              itemBuilder: (context, i) {
-                final Card = filteredCards[i]; // badla
-                return Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(30),
-                      topRight: Radius.circular(30),
-                      bottomRight: Radius.circular(30),
-                    ),
-                  ),
-                  margin: EdgeInsets.symmetric(horizontal: width * 0.02),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(28),
-                      topRight: Radius.circular(28),
-                      bottomRight: Radius.circular(28),
-                    ),
-                    child: Stack(
-                      fit: StackFit.expand, // naya
-                      children: [
-                        // image (Positioned hata diya)
-                        Image.asset(Card['image'] as String, fit: BoxFit.cover),
-                        // halki dark layer taake text nazar aaye
-                        Container(color: Colors.black.withOpacity(0.3)),
-                        // favorite icon (NAYA: tappable)
-                        Positioned(
-                          top: height * 0.015,
-                          right: width * 0.03,
-                          child: GestureDetector(
-                            onTap: () => toggleFav(Card['image'] as String),
-                            child: CircleAvatar(
-                              radius: width * 0.04,
-                              backgroundColor: Colors.white,
-                              child: Icon(
-                                favorites.contains(Card['image'])
-                                    ? Icons.favorite
-                                    : Icons.favorite_border,
-                                size: width * 0.045,
-                                color: Colors.red,
-                              ),
-                            ),
-                          ),
-                        ),
-                        // title + location icon + subtitle
-                        Positioned(
-                          top: height * 0.02,
-                          left: width * 0.04,
-                          right: width * 0.14,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                Card['title'] as String,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: width * 0.055,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              Row(
-                                children: [
-                                  Icon(
-                                    Card['icon'] as IconData,
-                                    color: Colors.white70,
-                                    size: width * 0.04,
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      Card['subtitle'] as String,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        color: Colors.white70,
-                                        fontSize: width * 0.033,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        // price
-                        Positioned(
-                          bottom: height * 0.015,
-                          right: width * 0.04,
-                          child: Text(
-                            Card['price'] as String,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: width * 0.045,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        // arrow button
-                        Positioned(
-                          bottom: 0,
-                          left: 0,
-                          child: Container(
-                            width: width * 0.18,
-                            height: height * 0.055,
-                            decoration: BoxDecoration(
-                              color: Color(0xFF1F4E6B),
-                              borderRadius: BorderRadius.only(
-                                topRight: Radius.circular(24),
-                              ),
-                            ),
-                            child: Icon(
-                              Icons.arrow_forward,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-          Positioned(
-            top: height * 0.44,
-            left: width * 0.1,
-            right: width * 0.1,
-            bottom: 0,
-            child: Row(
-              children: [
-                Text(
-                  "Featured Estates",
-                  style: TextStyle(
-                    color: Colors.blueGrey,
-                    fontWeight: FontWeight(600),
+                    ],
                   ),
                 ),
-                Spacer(),
-                Text(
-                  "Show all",
-                  style: TextStyle(
-                    color: Colors.blueGrey,
-                    fontWeight: FontWeight(600),
-                  ),
-                ),
-              ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget tabButton(String title, int index) {
+    final selected = selectedTab == index;
+
+    return Expanded(
+      child: GestureDetector(
+        onTap: () {
+          setState(() {
+            selectedTab = index;
+          });
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          height: 43,
+          decoration: BoxDecoration(
+            color: selected ? const Color(0xFF1D6E47) : Colors.transparent,
+            borderRadius: BorderRadius.circular(11),
+          ),
+          child: Center(
+            child: Text(
+              title,
+              style: TextStyle(
+                color: selected ? Colors.white : const Color(0xFF52665A),
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+              ),
             ),
           ),
+        ),
+      ),
+    );
+  }
 
-          // ---------- Neeche wala PageView ----------
-          Positioned(
-            top: height * 0.70, // badla: pehle 0.3 tha
-            left: 0,
-            right: 0,
-            height: height * 0.22, // badla: bottom: 0 hata kar height di
-            child: PageView.builder(
-              controller: bottomController, // badla
-              scrollDirection: Axis.horizontal,
-              itemCount: filteredUnder.length, // badla
-              itemBuilder: (context, i) {
-                final Card = filteredUnder[i]; // badla
-                return Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: Colors.black,
-                      width: width * 0.002,
-                    ),
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  margin: EdgeInsets.symmetric(horizontal: width * 0.02),
-                  child: ClipRRect(
-                    borderRadius: BorderRadiusGeometry.circular(30),
-
-                    child: Stack(
-                      children: [
-                        Positioned(
-                          top: 0,
-                          bottom: 0,
-                          left: 0,
-                          right: width * 0.35,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(30),
-                            child: Image.asset(
-                              Card['image'] as String,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
-
-                        // heart (NAYA: tappable)
-                        Positioned(
-                          top: height * 0.015,
-                          left: width * 0.02,
-                          child: GestureDetector(
-                            onTap: () => toggleFav(Card['image'] as String),
-                            child: CircleAvatar(
-                              radius: width * 0.04,
-                              backgroundColor: favorites.contains(Card['image'])
-                                  ? const Color.fromARGB(255, 146, 205, 129)
-                                  : Colors.grey,
-                              child: Icon(
-                                Icons.favorite,
-                                size: width * 0.045,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                        // title + location icon + subtitle
-                        Positioned(
-                          top: height * 0.02,
-                          left: width * 0.33,
-                          right: width * 0.14,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                Card['title'] as String,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: width * 0.055,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              Row(
-                                children: [
-                                  Icon(
-                                    Card['icon'] as IconData,
-                                    color: Colors.black,
-                                    size: width * 0.04,
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      Card['subtitle'] as String,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        color: Colors.black,
-                                        fontSize: width * 0.033,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        Positioned(
-                          top: height * 0.080,
-                          right: width * 0.2,
-                          child: Text(
-                            Card['rating'] as String,
-                            style: TextStyle(
-                              color: const Color.fromARGB(255, 70, 156, 62),
-                              fontSize: width * 0.045,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        // price
-                        Positioned(
-                          bottom: height * 0.015,
-                          right: width * 0.04,
-                          child: Text(
-                            Card['price'] as String,
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontSize: width * 0.045,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        // arrow button
-                        Positioned(
-                          bottom: height * 0.012,
-                          left: width * 0.03,
-                          child: Container(
-                            width: width * 0.13,
-                            height: height * 0.05,
-                            decoration: BoxDecoration(
-                              color: Color(0xFF1F4E6B),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Center(
-                              child: Text(
-                                "Villa",
-                                style: TextStyle(color: Colors.white),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
+  Widget cardLabel(String title) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        title,
+        style: const TextStyle(
+          color: Color(0xFF1D6E47),
+          fontSize: 12,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
