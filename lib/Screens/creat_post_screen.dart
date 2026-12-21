@@ -38,7 +38,7 @@ class _CreatPostScreenState extends State<CreatPostScreen> {
       await http.MultipartFile.fromPath('file', selectImage!.path),
     );
 
-    final response = await request.send();
+    final response =  await request.send(); 
     final result = await http.Response.fromStream(response);
 
     if (response.statusCode == 200) {
