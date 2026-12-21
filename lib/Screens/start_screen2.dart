@@ -19,7 +19,7 @@ class StartScreen2 extends StatelessWidget {
       backgroundColor: const Color(0xFFFAFAF7),
       body: Stack(
         children: [
-          // Top Icon
+            
           Positioned(
             top: height * 0.065,
             left: width * 0.07,
@@ -41,7 +41,7 @@ class StartScreen2 extends StatelessWidget {
             ),
           ),
 
-          // Skip Button
+            
           Positioned(
             top: height * 0.075,
             right: width * 0.07,
@@ -84,7 +84,7 @@ class StartScreen2 extends StatelessWidget {
             ),
           ),
 
-          // Main Heading
+            
           Positioned(
             top: height * 0.16,
             left: width * 0.07,
@@ -100,7 +100,7 @@ class StartScreen2 extends StatelessWidget {
             ),
           ),
 
-          // Second Heading
+            
           Positioned(
             top: height * 0.205,
             left: width * 0.07,
@@ -124,7 +124,7 @@ class StartScreen2 extends StatelessWidget {
             ),
           ),
 
-          // Description
+            
           Positioned(
             top: height * 0.275,
             left: width * 0.07,
@@ -140,7 +140,7 @@ class StartScreen2 extends StatelessWidget {
             ),
           ),
 
-          // Main Image
+            
           Positioned(
             top: height * 0.39,
             left: 0,
@@ -160,7 +160,7 @@ class StartScreen2 extends StatelessWidget {
                   ),
                 ],
                 image: const DecorationImage(
-                  image: AssetImage("images/imgS2.jpg"),
+                  image: AssetImage("images/imgUN1.jpg"),
                   fit: BoxFit.cover,
                   filterQuality: FilterQuality.high,
                 ),
@@ -168,7 +168,7 @@ class StartScreen2 extends StatelessWidget {
             ),
           ),
 
-          // Image Gradient
+            
           Positioned(
             top: height * 0.39,
             left: 0,
@@ -194,7 +194,7 @@ class StartScreen2 extends StatelessWidget {
             ),
           ),
 
-          // Floating Property Card
+            
           Positioned(
             top: height * 0.445,
             right: width * 0.07,
@@ -255,7 +255,7 @@ class StartScreen2 extends StatelessWidget {
             ),
           ),
 
-          // Bottom Tagline
+            
           Positioned(
             bottom: height * 0.145,
             left: width * 0.08,
@@ -284,7 +284,7 @@ class StartScreen2 extends StatelessWidget {
             ),
           ),
 
-          // Next Button
+            
           Positioned(
             bottom: height * 0.045,
             left: width * 0.25,

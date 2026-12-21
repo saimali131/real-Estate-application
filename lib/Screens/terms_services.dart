@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class TermsAndServicesScreen extends StatelessWidget {
   const TermsAndServicesScreen({super.key});
 
-  // Heading text
+    
   Widget heading(String text) {
     return Padding(
       padding: EdgeInsets.only(top: 14, bottom: 4),
@@ -18,7 +18,7 @@ class TermsAndServicesScreen extends StatelessWidget {
     );
   }
 
-  // Normal paragraph text
+    
   Widget body(String text) {
     return Text(text, style: TextStyle(fontSize: 15, height: 1.4));
   }
@@ -32,7 +32,7 @@ class TermsAndServicesScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          // Back button
+            
           Positioned(
             top: height * 0.05,
             left: width * 0.02,
@@ -44,7 +44,7 @@ class TermsAndServicesScreen extends StatelessWidget {
             ),
           ),
 
-          // Title
+            
           Positioned(
             top: height * 0.12,
             left: width * 0.04,
@@ -66,14 +66,14 @@ class TermsAndServicesScreen extends StatelessWidget {
             ),
           ),
 
-          // Sub title
+            
           Positioned(
             top: height * 0.18,
             left: width * 0.04,
             child: Text("Please read these terms carefully."),
           ),
 
-          // Scrollable terms
+            
           Positioned(
             top: height * 0.23,
             left: width * 0.04,
@@ -135,7 +135,7 @@ class TermsAndServicesScreen extends StatelessWidget {
             ),
           ),
 
-          // I Agree button
+            
           Positioned(
             top: height * 0.87,
             left: width * 0.25,

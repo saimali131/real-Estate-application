@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:real_estate_application/Screens/explore_screen.dart';
 import 'package:real_estate_application/Screens/start_Screen4.dart';
@@ -20,8 +19,7 @@ class StartScreen3 extends StatelessWidget {
       backgroundColor: const Color(0xFFFAFAF7),
       body: Stack(
         children: [
-
-          // Top Icon
+            
           Positioned(
             top: height * 0.065,
             left: width * 0.07,
@@ -39,15 +37,11 @@ class StartScreen3 extends StatelessWidget {
                   ),
                 ],
               ),
-              child: const Icon(
-                Icons.villa_rounded,
-                size: 30,
-                color: orange,
-              ),
+              child: const Icon(Icons.villa_rounded, size: 30, color: orange),
             ),
           ),
 
-          // Skip Button
+            
           Positioned(
             top: height * 0.075,
             right: width * 0.07,
@@ -55,9 +49,7 @@ class StartScreen3 extends StatelessWidget {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => ExploreScreen(),
-                  ),
+                  MaterialPageRoute(builder: (context) => ExploreScreen()),
                 );
               },
               child: Container(
@@ -68,9 +60,7 @@ class StartScreen3 extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFFE5F3E9),
                   borderRadius: BorderRadius.circular(30),
-                  border: Border.all(
-                    color: green.withOpacity(0.12),
-                  ),
+                  border: Border.all(color: green.withOpacity(0.12)),
                 ),
                 child: const Row(
                   children: [
@@ -94,7 +84,7 @@ class StartScreen3 extends StatelessWidget {
             ),
           ),
 
-          // Main Heading
+            
           Positioned(
             top: height * 0.16,
             left: width * 0.07,
@@ -110,7 +100,7 @@ class StartScreen3 extends StatelessWidget {
             ),
           ),
 
-          // Second Heading
+            
           Positioned(
             top: height * 0.205,
             left: width * 0.07,
@@ -126,16 +116,14 @@ class StartScreen3 extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: "One click",
-                    style: TextStyle(
-                      color: green,
-                    ),
+                    style: TextStyle(color: green),
                   ),
                 ],
               ),
             ),
           ),
 
-          // Description
+            
           Positioned(
             top: height * 0.275,
             left: width * 0.07,
@@ -151,7 +139,7 @@ class StartScreen3 extends StatelessWidget {
             ),
           ),
 
-          // Main Image
+            
           Positioned(
             top: height * 0.39,
             left: 0,
@@ -171,7 +159,7 @@ class StartScreen3 extends StatelessWidget {
                   ),
                 ],
                 image: const DecorationImage(
-                  image: AssetImage("images/imgS3.jpg"),
+                  image: AssetImage("images/imgUN2.jpg"),
                   fit: BoxFit.cover,
                   filterQuality: FilterQuality.high,
                 ),
@@ -179,7 +167,7 @@ class StartScreen3 extends StatelessWidget {
             ),
           ),
 
-          // Image Gradient
+            
           Positioned(
             top: height * 0.39,
             left: 0,
@@ -205,15 +193,12 @@ class StartScreen3 extends StatelessWidget {
             ),
           ),
 
-          // Floating Selling Card
+            
           Positioned(
             top: height * 0.445,
             right: width * 0.07,
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 13,
-                vertical: 11,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
               decoration: BoxDecoration(
                 color: Colors.white.withOpacity(0.93),
                 borderRadius: BorderRadius.circular(18),
@@ -269,7 +254,7 @@ class StartScreen3 extends StatelessWidget {
             ),
           ),
 
-          // Bottom Tagline
+            
           Positioned(
             bottom: height * 0.145,
             left: width * 0.08,
@@ -298,7 +283,7 @@ class StartScreen3 extends StatelessWidget {
             ),
           ),
 
-          // Back Button
+            
           Positioned(
             bottom: height * 0.045,
             left: width * 0.07,
@@ -312,9 +297,7 @@ class StartScreen3 extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: const Color(0xFFE5E9E5),
-                  ),
+                  border: Border.all(color: const Color(0xFFE5E9E5)),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.07),
@@ -332,7 +315,7 @@ class StartScreen3 extends StatelessWidget {
             ),
           ),
 
-          // Next Button
+            
           Positioned(
             bottom: height * 0.045,
             right: width * 0.07,
@@ -340,9 +323,7 @@ class StartScreen3 extends StatelessWidget {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => StartScreen4(),
-                  ),
+                  MaterialPageRoute(builder: (context) => StartScreen4()),
                 );
               },
               child: Container(

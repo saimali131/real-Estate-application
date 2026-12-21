@@ -17,7 +17,7 @@ class _BottomNavBarState extends State<BottomNavBarScreen> {
     HomeScreen(),
     SearchScreen(),
     StartScreen3(),
-    ProfileScreen()
+    ProfileScreen(),
   ];
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class _BottomNavBarState extends State<BottomNavBarScreen> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: currentIndex,
         type: BottomNavigationBarType.fixed,
-        
+
         selectedLabelStyle: TextStyle(
           fontSize: 32,
           fontWeight: FontWeight.bold,

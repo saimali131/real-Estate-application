@@ -9,28 +9,44 @@ class StartScreen extends StatelessWidget {
     final media = MediaQuery.of(context);
     final height = media.size.height - media.padding.bottom;
     final width = media.size.width;
-    // final height = MediaQuery.of(context).size.height;
-    // final width = MediaQuery.of(context).size.width;
+
     return Scaffold(
       body: Stack(
         children: [
           Container(
-            height: height * 1,
-            width: width * 1,
+            height: height,
+            width: width,
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage("images/imgS1.png"),
-                fit: BoxFit.fitHeight,
+                image: AssetImage("images/imgSP.jpg"),
+                fit: BoxFit.fill,
               ),
             ),
           ),
+
+          Container(
+            height: height,
+            width: width,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.black.withOpacity(0.15),
+                  Colors.transparent,
+                  Colors.black.withOpacity(0.75),
+                ],
+              ),
+            ),
+          ),
+
           Positioned(
             top: height * 0.75,
-            left: width * 0.23,
-
+            left: width * 0.15,
             child: Material(
-              color: Colors.amberAccent,
-              borderRadius: BorderRadius.circular(20),
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(18),
+              elevation: 8,
               child: GestureDetector(
                 onTap: () {
                   Navigator.push(
@@ -38,17 +54,40 @@ class StartScreen extends StatelessWidget {
                     MaterialPageRoute(builder: (context) => StartScreen2()),
                   );
                 },
-                child: SizedBox(
-                  height: height * 0.08,
-                  width: width * 0.53,
-                  child: Center(
-                    child: Text(
-                      "Let's Start",
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight(1000),
-                      ),
+                child: Container(
+                  height: height * 0.075,
+                  width: width * 0.70,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xFFFFD54F), Color(0xFFFFA000)],
                     ),
+                    borderRadius: BorderRadius.circular(18),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.orange.withOpacity(0.35),
+                        blurRadius: 15,
+                        offset: Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Let's Start",
+                        style: TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87,
+                        ),
+                      ),
+                      SizedBox(width: 10),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        color: Colors.black87,
+                        size: 23,
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -56,19 +95,35 @@ class StartScreen extends StatelessWidget {
           ),
 
           Positioned(
-            top: height * 0.9,
-            left: width * 0.38,
-            child: Text(
-              "Made with love",
-              style: TextStyle(color: const Color.fromARGB(255, 237, 214, 214)),
+            top: height * 0.89,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: Text(
+                "Made with ♥",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 1,
+                ),
+              ),
             ),
           ),
+
           Positioned(
             top: height * 0.92,
-            left: width * 0.47,
-            child: Text(
-              "V.0.2",
-              style: TextStyle(color: const Color.fromARGB(255, 237, 214, 214)),
+            left: 0,
+            right: 0,
+            child: Center(
+              child: Text(
+                "V.0.2",
+                style: TextStyle(
+                  color: Colors.white70,
+                  fontSize: 11,
+                  letterSpacing: 1.5,
+                ),
+              ),
             ),
           ),
         ],

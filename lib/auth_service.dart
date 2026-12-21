@@ -7,7 +7,7 @@ class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  // Your WEB client ID (type "Web application")
+    
   static const String _webClientId =
       "802130344969-ie59bakpccmc44sn6cv0ar83dg4ukrc9.apps.googleusercontent.com";
 
@@ -18,7 +18,7 @@ class AuthService {
   User? get currentUser => _auth.currentUser;
   Stream<User?> get authStateChanges => _auth.authStateChanges();
 
-  // ---------- Email / password ----------
+    
 
   Future<UserCredential?> signInWithEmail(String email, String password) async {
     try {
@@ -50,7 +50,7 @@ class AuthService {
     }
   }
 
-  // ---------- Google ----------
+    
 
   Future<void> _ensureInitialized() async {
     if (_initialized) return;
@@ -73,7 +73,7 @@ class AuthService {
       final credential = GoogleAuthProvider.credential(idToken: idToken);
       final result = await _auth.signInWithCredential(credential);
 
-      // Same Firestore 'users' collection as email sign up
+        
       await _saveUser(result.user, provider: 'google');
       return result;
     } on GoogleSignInException catch (e) {
@@ -87,7 +87,7 @@ class AuthService {
     return null;
   }
 
-  // ---------- Firestore user document ----------
+    
 
   Future<void> _saveUser(User? user,
       {String? name, required String provider}) async {

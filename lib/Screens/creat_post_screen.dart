@@ -26,116 +26,112 @@ class _CreatPostScreenState extends State<CreatPostScreen> {
   final ImagePicker picker = ImagePicker();
 
   Future<Map<String, String>> uploadImage() async {
-  final url = Uri.parse(
-    'https://api.cloudinary.com/v1_1/x65bqucm/image/upload',
-  );
-
-  final request = http.MultipartRequest('POST', url);
-
-  request.fields['upload_preset'] = 'real_estate_images';
-
-  request.files.add(
-    await http.MultipartFile.fromPath(
-      'file',
-      selectImage!.path,
-    ),
-  );
-
-  final response = await request.send();
-  final result = await http.Response.fromStream(response);
-
-  if (response.statusCode == 200) {
-    final data = jsonDecode(result.body);
-
-    return {
-      'imageUrl': data['secure_url'],
-      'cloudinaryPublicId': data['public_id'],
-    };
-  } else {
-    throw Exception('Image upload failed');
-  }
-}
-
- Future<void> createPost() async {
-  if (isLoading) return;
-
-  if (titleController.text.isEmpty ||
-      descriptionController.text.isEmpty ||
-      locationController.text.isEmpty ||
-      priceController.text.isEmpty ||
-      category == null ||
-      selectImage == null) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Please fill all fields and select image')),
+    final url = Uri.parse(
+      'https://api.cloudinary.com/v1_1/x65bqucm/image/upload',
     );
-    return;
-  }
 
-  setState(() {
-    isLoading = true;
-  });
+    final request = http.MultipartRequest('POST', url);
 
-  try {
-    final user = FirebaseAuth.instance.currentUser;
+    request.fields['upload_preset'] = 'real_estate_images';
 
-    if (user == null) {
-      throw Exception('User not logged in');
+    request.files.add(
+      await http.MultipartFile.fromPath('file', selectImage!.path),
+    );
+
+    final response = await request.send();
+    final result = await http.Response.fromStream(response);
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(result.body);
+
+      return {
+        'imageUrl': data['secure_url'],
+        'cloudinaryPublicId': data['public_id'],
+      };
+    } else {
+      throw Exception('Image upload failed');
     }
+  }
 
-    // First upload image to Cloudinary
-    final imageData = await uploadImage();
+  Future<void> createPost() async {
+    if (isLoading) return;
 
-    PropertyModel property = PropertyModel(
-      title: titleController.text.trim(),
-      description: descriptionController.text.trim(),
-      location: locationController.text.trim(),
-      price: priceController.text.trim(),
-      category: category!,
-      status: 'available',
-      userId: user.uid,
-    );
-
-    // Add image information to property data
-    final propertyData = property.toMap();
-
-    propertyData['imageUrl'] = imageData['imageUrl'];
-    propertyData['cloudinaryPublicId'] =
-        imageData['cloudinaryPublicId'];
-
-    // Save property data in Firestore
-    await FirebaseFirestore.instance
-        .collection('properties')
-        .add(propertyData);
-
-    if (!mounted) return;
-
-    titleController.clear();
-    descriptionController.clear();
-    locationController.clear();
-    priceController.clear();
+    if (titleController.text.isEmpty ||
+        descriptionController.text.isEmpty ||
+        locationController.text.isEmpty ||
+        priceController.text.isEmpty ||
+        category == null ||
+        selectImage == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please fill all fields and select image'),
+        ),
+      );
+      return;
+    }
 
     setState(() {
-      category = null;
-      selectImage = null;
+      isLoading = true;
     });
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Property posted successfully!')),
-    );
-  } catch (e) {
-    if (!mounted) return;
+    try {
+      final user = FirebaseAuth.instance.currentUser;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Error: $e')),
-    );
-  } finally {
-    if (mounted) {
+      if (user == null) {
+        throw Exception('User not logged in');
+      }
+
+      final imageData = await uploadImage();
+
+      PropertyModel property = PropertyModel(
+        title: titleController.text.trim(),
+        description: descriptionController.text.trim(),
+        location: locationController.text.trim(),
+        price: priceController.text.trim(),
+        category: category!,
+        status: 'available',
+        userId: user.uid,
+      );
+
+      final propertyData = property.toMap();
+
+      propertyData['imageUrl'] = imageData['imageUrl'];
+      propertyData['cloudinaryPublicId'] = imageData['cloudinaryPublicId'];
+
+      await FirebaseFirestore.instance
+          .collection('properties')
+          .add(propertyData);
+
+      if (!mounted) return;
+
+      titleController.clear();
+      descriptionController.clear();
+      locationController.clear();
+      priceController.clear();
+
       setState(() {
-        isLoading = false;
+        category = null;
+        selectImage = null;
       });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Property posted successfully!')),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error: $e')));
+    } finally {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
     }
   }
-}
+
   Future<void> pickImage() async {
     final XFile? image = await picker.pickImage(source: ImageSource.gallery);
 

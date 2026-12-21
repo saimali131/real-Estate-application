@@ -48,7 +48,7 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           ),
 
-          // Search Field
+            
           Positioned(
             top: height * 0.15,
             left: width * 0.1,
@@ -73,7 +73,7 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           ),
 
-          // For Rent Button
+            
           Positioned(
             top: height * 0.28,
             left: width * 0.15,
@@ -111,7 +111,7 @@ class _SearchScreenState extends State<SearchScreen> {
             left: width * 0.55,
             child: GestureDetector(
               onTap: () {
-                // CHANGED 6: For Sale bhi select hogi
+                  
                 setState(() {
                   categories = 'For Sale';
                 });
