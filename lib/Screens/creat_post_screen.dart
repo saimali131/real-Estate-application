@@ -482,7 +482,7 @@ class _CreatPostScreenState extends State<CreatPostScreen> {
                             children: [
                               Icon(
                                 Icons.add_photo_alternate,
-                                size: 40,
+                               size: 40,
                                 color: Colors.grey,
                               ),
                               SizedBox(height: 8),

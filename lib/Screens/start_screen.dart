@@ -1,8 +1,33 @@
+
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:real_estate_application/Screens/start_screen2.dart';
 
-class StartScreen extends StatelessWidget {
+class StartScreen extends StatefulWidget {
   const StartScreen({super.key});
+
+  @override
+  State<StartScreen> createState() => _StartScreenState();
+}
+
+class _StartScreenState extends State<StartScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+     
+    Timer( Duration(seconds: 2), () {
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) =>  StartScreen2(),
+        ),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +41,7 @@ class StartScreen extends StatelessWidget {
           Container(
             height: height,
             width: width,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               image: DecorationImage(
                 image: AssetImage("images/imgSP.jpg"),
                 fit: BoxFit.fill,
@@ -41,64 +66,10 @@ class StartScreen extends StatelessWidget {
           ),
 
           Positioned(
-            top: height * 0.75,
-            left: width * 0.15,
-            child: Material(
-              color: Colors.transparent,
-              borderRadius: BorderRadius.circular(18),
-              elevation: 8,
-              child: GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => StartScreen2()),
-                  );
-                },
-                child: Container(
-                  height: height * 0.075,
-                  width: width * 0.70,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Color(0xFFFFD54F), Color(0xFFFFA000)],
-                    ),
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.orange.withOpacity(0.35),
-                        blurRadius: 15,
-                        offset: Offset(0, 6),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "Let's Start",
-                        style: TextStyle(
-                          fontSize: 21,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
-                        ),
-                      ),
-                      SizedBox(width: 10),
-                      Icon(
-                        Icons.arrow_forward_rounded,
-                        color: Colors.black87,
-                        size: 23,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-
-          Positioned(
             top: height * 0.89,
             left: 0,
             right: 0,
-            child: Center(
+            child:  Center(
               child: Text(
                 "Made with ♥",
                 style: TextStyle(
@@ -115,7 +86,7 @@ class StartScreen extends StatelessWidget {
             top: height * 0.92,
             left: 0,
             right: 0,
-            child: Center(
+            child: const Center(
               child: Text(
                 "V.0.2",
                 style: TextStyle(

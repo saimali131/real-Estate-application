@@ -17,7 +17,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   String userName = 'User';
 
-    
   late Stream<QuerySnapshot<Map<String, dynamic>>> propertiesStream;
 
   @override
@@ -26,13 +25,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
     getUserName();
 
-      
     propertiesStream = FirebaseFirestore.instance
         .collection('properties')
         .snapshots();
   }
 
-    
   Future<void> getUserName() async {
     final user = FirebaseAuth.instance.currentUser;
 
@@ -50,7 +47,6 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-    
   void openCreatePost() {
     Navigator.push(
       context,
@@ -67,10 +63,8 @@ class _HomeScreenState extends State<HomeScreen> {
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: propertiesStream,
       builder: (context, snapshot) {
-          
         final allProperties = snapshot.data?.docs ?? [];
 
-          
         final filteredProperties = allProperties.where((doc) {
           final property = doc.data();
 
@@ -87,10 +81,8 @@ class _HomeScreenState extends State<HomeScreen> {
           }
         }).toList();
 
-          
         final propertyCount = filteredProperties.length;
 
-          
         Widget cardsContent;
 
         if (snapshot.hasError) {
@@ -141,7 +133,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
               final status = property['status']?.toString() ?? 'available';
 
-                
               final propertyType =
                   property['propertyType']?.toString() ??
                   property['type']?.toString() ??
@@ -164,7 +155,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                      
                     Stack(
                       children: [
                         ClipRRect(
@@ -202,14 +192,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                         ),
 
-                          
                         Positioned(
                           top: 12,
                           left: 12,
                           child: cardLabel(propertyType),
                         ),
 
-                          
                         Positioned(
                           top: 12,
                           right: 12,
@@ -237,13 +225,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
 
-                      
                     Padding(
                       padding: EdgeInsets.all(width * 0.04),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                            
                           Text(
                             title,
                             style: TextStyle(
@@ -255,7 +241,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
                           const SizedBox(height: 9),
 
-                            
                           Row(
                             children: [
                               const Icon(
@@ -282,7 +267,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
                           const SizedBox(height: 12),
 
-                            
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -309,7 +293,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
                           const SizedBox(height: 10),
 
-                            
                           Text(
                             category,
                             style: const TextStyle(
@@ -333,7 +316,6 @@ class _HomeScreenState extends State<HomeScreen> {
           body: SafeArea(
             child: Stack(
               children: [
-                  
                 Positioned(
                   top: height * 0.035,
                   left: width * 0.06,
@@ -371,7 +353,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                  
                 Positioned(
                   top: height * 0.15,
                   left: width * 0.055,
@@ -452,7 +433,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                  
                 Positioned(
                   top: height * 0.275,
                   left: width * 0.055,
@@ -469,7 +449,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
 
-                        
                       Text(
                         '$propertyCount Properties',
                         style: const TextStyle(
@@ -482,7 +461,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                  
                 Positioned(
                   top: height * 0.335,
                   left: width * 0.055,
@@ -502,7 +480,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                  
                 Positioned(
                   top: height * 0.405,
                   left: 0,
@@ -511,7 +488,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: cardsContent,
                 ),
 
-                  
                 Positioned(
                   left: width * 0.2,
                   bottom: 12,
@@ -561,7 +537,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-    
   Widget tabButton(String title, int index) {
     final selected = selectedTab == index;
 
@@ -594,7 +569,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-    
   Widget cardLabel(String title) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),

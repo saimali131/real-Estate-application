@@ -18,7 +18,6 @@ class StartScreen4 extends StatelessWidget {
       backgroundColor: const Color(0xFFFAFAF7),
       body: Stack(
         children: [
-            
           Positioned(
             top: height * 0.065,
             left: width * 0.07,
@@ -40,7 +39,6 @@ class StartScreen4 extends StatelessWidget {
             ),
           ),
 
-            
           Positioned(
             top: height * 0.075,
             right: width * 0.07,
@@ -83,7 +81,6 @@ class StartScreen4 extends StatelessWidget {
             ),
           ),
 
-            
           Positioned(
             top: height * 0.16,
             left: width * 0.07,
@@ -107,7 +104,6 @@ class StartScreen4 extends StatelessWidget {
             ),
           ),
 
-            
           Positioned(
             top: height * 0.205,
             left: width * 0.07,
@@ -122,7 +118,6 @@ class StartScreen4 extends StatelessWidget {
             ),
           ),
 
-            
           Positioned(
             top: height * 0.275,
             left: width * 0.07,
@@ -139,7 +134,6 @@ class StartScreen4 extends StatelessWidget {
             ),
           ),
 
-            
           Positioned(
             top: height * 0.39,
             left: 0,
@@ -167,7 +161,6 @@ class StartScreen4 extends StatelessWidget {
             ),
           ),
 
-            
           Positioned(
             top: height * 0.39,
             left: 0,
@@ -193,7 +186,6 @@ class StartScreen4 extends StatelessWidget {
             ),
           ),
 
-            
           Positioned(
             top: height * 0.445,
             right: width * 0.07,
@@ -254,7 +246,6 @@ class StartScreen4 extends StatelessWidget {
             ),
           ),
 
-            
           Positioned(
             bottom: height * 0.145,
             left: width * 0.08,
@@ -283,7 +274,6 @@ class StartScreen4 extends StatelessWidget {
             ),
           ),
 
-            
           Positioned(
             bottom: height * 0.045,
             left: width * 0.07,
@@ -315,7 +305,6 @@ class StartScreen4 extends StatelessWidget {
             ),
           ),
 
-            
           Positioned(
             bottom: height * 0.045,
             right: width * 0.07,
