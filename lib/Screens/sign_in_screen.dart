@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:real_estate_application/Screens/bottom_nav_bar.dart';
@@ -33,7 +32,6 @@ class _SignInScreenState extends State<SignInScreen> {
     ).showSnackBar(SnackBar(content: Text(message)));
   }
 
-    
   Future<void> handleGoogleSignIn() async {
     if (googleLoading || isLoading) return;
 
@@ -63,7 +61,6 @@ class _SignInScreenState extends State<SignInScreen> {
     }
   }
 
-    
   Future<void> loginUser() async {
     final email = emailController.text.trim();
     final password = passwordController.text;
@@ -103,7 +100,6 @@ class _SignInScreenState extends State<SignInScreen> {
     }
   }
 
-    
   Future<void> forgotPassword() async {
     final email = emailController.text.trim();
 
@@ -122,7 +118,6 @@ class _SignInScreenState extends State<SignInScreen> {
     }
   }
 
-    
   Widget buildInputField({
     required TextEditingController controller,
     required String hint,
@@ -133,10 +128,7 @@ class _SignInScreenState extends State<SignInScreen> {
       decoration: BoxDecoration(
         color: const Color(0xFFF7F9F7),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: const Color(0xFFE1E8E2),
-          width: 1,
-        ),
+        border: Border.all(color: const Color(0xFFE1E8E2), width: 1),
       ),
       child: TextFormField(
         controller: controller,
@@ -146,15 +138,8 @@ class _SignInScreenState extends State<SignInScreen> {
             : TextInputType.text,
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: const TextStyle(
-            color: Color(0xFF9A9F9B),
-            fontSize: 14,
-          ),
-          prefixIcon: Icon(
-            icon,
-            color: primaryGreen,
-            size: 21,
-          ),
+          hintStyle: const TextStyle(color: Color(0xFF9A9F9B), fontSize: 14),
+          prefixIcon: Icon(icon, color: primaryGreen, size: 21),
           suffixIcon: isPassword
               ? IconButton(
                   onPressed: () {
@@ -195,11 +180,9 @@ class _SignInScreenState extends State<SignInScreen> {
       backgroundColor: const Color(0xFFF3F7F3),
       body: SafeArea(
         child: SingleChildScrollView(
-          keyboardDismissBehavior:
-              ScrollViewKeyboardDismissBehavior.onDrag,
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           child: Column(
             children: [
-                
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(25, 35, 25, 55),
@@ -247,7 +230,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     const SizedBox(height: 35),
 
                     const Text(
-                      "Welcome\nBack!",
+                      "Welcome!",
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 30,
@@ -270,7 +253,6 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
               ),
 
-                
               Transform.translate(
                 offset: const Offset(0, -25),
                 child: Container(
@@ -314,7 +296,6 @@ class _SignInScreenState extends State<SignInScreen> {
 
                       const SizedBox(height: 30),
 
-                        
                       const Text(
                         "Email Address",
                         style: TextStyle(
@@ -334,7 +315,6 @@ class _SignInScreenState extends State<SignInScreen> {
 
                       const SizedBox(height: 20),
 
-                        
                       const Text(
                         "Password",
                         style: TextStyle(
@@ -355,7 +335,6 @@ class _SignInScreenState extends State<SignInScreen> {
 
                       const SizedBox(height: 15),
 
-                        
                       Align(
                         alignment: Alignment.centerRight,
                         child: GestureDetector(
@@ -373,7 +352,6 @@ class _SignInScreenState extends State<SignInScreen> {
 
                       const SizedBox(height: 28),
 
-                        
                       SizedBox(
                         width: double.infinity,
                         height: 54,
@@ -383,8 +361,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               : loginUser,
                           style: ElevatedButton.styleFrom(
                             backgroundColor: goldColor,
-                            disabledBackgroundColor:
-                                goldColor.withOpacity(0.6),
+                            disabledBackgroundColor: goldColor.withOpacity(0.6),
                             foregroundColor: Colors.white,
                             elevation: 2,
                             shape: RoundedRectangleBorder(
@@ -412,18 +389,11 @@ class _SignInScreenState extends State<SignInScreen> {
 
                       const SizedBox(height: 24),
 
-                        
                       Row(
                         children: [
-                          Expanded(
-                            child: Divider(
-                              color: Colors.grey.shade300,
-                            ),
-                          ),
+                          Expanded(child: Divider(color: Colors.grey.shade300)),
                           Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
                             child: Text(
                               "OR CONTINUE WITH",
                               style: TextStyle(
@@ -434,17 +404,12 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                             ),
                           ),
-                          Expanded(
-                            child: Divider(
-                              color: Colors.grey.shade300,
-                            ),
-                          ),
+                          Expanded(child: Divider(color: Colors.grey.shade300)),
                         ],
                       ),
 
                       const SizedBox(height: 20),
 
-                        
                       SizedBox(
                         width: double.infinity,
                         height: 50,
@@ -454,9 +419,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               : handleGoogleSignIn,
                           style: OutlinedButton.styleFrom(
                             backgroundColor: Colors.white,
-                            side: BorderSide(
-                              color: Colors.grey.shade300,
-                            ),
+                            side: BorderSide(color: Colors.grey.shade300),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(13),
                             ),
@@ -470,8 +433,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                   ),
                                 )
                               : Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Image.asset(
                                       "images/imgGoogle.jpg",
@@ -495,7 +457,6 @@ class _SignInScreenState extends State<SignInScreen> {
 
                       const SizedBox(height: 27),
 
-                        
                       Center(
                         child: Wrap(
                           alignment: WrapAlignment.center,
@@ -513,8 +474,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) =>
-                                        LoginInScreen(),
+                                    builder: (context) => LoginInScreen(),
                                   ),
                                 );
                               },
