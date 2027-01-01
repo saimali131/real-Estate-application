@@ -1,6 +1,10 @@
+
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
+import 'package:real_estate_application/Screens/chat_screen.dart';
+import 'package:real_estate_application/Screens/chat_service.dart';
 
 class PropertyDetailsScreen extends StatefulWidget {
   final String propertyId;
@@ -13,34 +17,49 @@ class PropertyDetailsScreen extends StatefulWidget {
   });
 
   @override
-  State<PropertyDetailsScreen> createState() => _PropertyDetailsScreenState();
+  State<PropertyDetailsScreen> createState() =>
+      _PropertyDetailsScreenState();
 }
 
 class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
+  final ChatService chatService = ChatService();
+
   bool isLoading = false;
+  bool isOpeningChat = false;
 
-  final Color green = Color(0xFF1D6E47);
-  final Color darkGreen = Color(0xFF20382B);
+  final Color green = const Color(0xFF1D6E47);
+  final Color darkGreen = const Color(0xFF20382B);
 
-  String get currentUserId => FirebaseAuth.instance.currentUser?.uid ?? '';
+  // Current logged-in user UID
+  String get currentUserId =>
+      FirebaseAuth.instance.currentUser?.uid ?? '';
 
+  // Property owner's UID
   String get ownerId =>
-      (widget.property['userId'] ?? widget.property['ownerId'] ?? '')
+      (widget.property['userId'] ??
+              widget.property['ownerId'] ??
+              '')
           .toString();
 
-  bool get isOwner => currentUserId.isNotEmpty && currentUserId == ownerId;
+  // Check whether current user owns this property
+  bool get isOwner =>
+      currentUserId.isNotEmpty && currentUserId == ownerId;
 
-  String get title => widget.property['title']?.toString() ?? 'No Title';
+  String get title =>
+      widget.property['title']?.toString() ?? 'No Title';
 
   String get description =>
-      widget.property['description']?.toString() ?? 'No description available.';
+      widget.property['description']?.toString() ??
+      'No description available';
 
   String get location =>
-      widget.property['location']?.toString() ?? 'Location not available';
+      widget.property['location']?.toString() ?? 'No Location';
 
-  String get price => widget.property['price']?.toString() ?? '0';
+  String get price =>
+      widget.property['price']?.toString() ?? '0';
 
-  String get imageUrl => widget.property['imageUrl']?.toString() ?? '';
+  String get imageUrl =>
+      widget.property['imageUrl']?.toString() ?? '';
 
   String get propertyType =>
       (widget.property['propertyType'] ??
@@ -50,53 +69,66 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
           .toString();
 
   String get purpose =>
-      (widget.property['purpose'] ?? widget.property['category'] ?? '')
+      (widget.property['purpose'] ??
+              widget.property['category'] ??
+              '')
           .toString();
 
-  String get status => (widget.property['status'] ?? 'available').toString();
+  String get size =>
+      (widget.property['size'] ??
+              widget.property['area'] ??
+              'Not specified')
+          .toString();
 
-  bool get isAvailable => status.toLowerCase() == 'available';
+  String get status =>
+      (widget.property['status'] ?? 'available')
+          .toString()
+          .toLowerCase();
+
+  bool get isAvailable => status == 'available';
 
   String get requiredStatus {
-    final value = purpose.toLowerCase();
-
-    if (value.contains('rent')) {
+    if (purpose.toLowerCase().contains('rent')) {
       return 'rented';
     }
-
     return 'sold';
   }
 
   @override
   Widget build(BuildContext context) {
-    final media = MediaQuery.of(context);
-    final width = media.size.width;
-
     return Scaffold(
-      backgroundColor: Color(0xFFF5F7F5),
+      backgroundColor: const Color(0xFFF5F7F5),
 
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        foregroundColor: darkGreen,
-        title: Text(
+        title: const Text(
           'Property Details',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: Color(0xFF20382B),
+            fontWeight: FontWeight.bold,
+          ),
         ),
+        backgroundColor: Colors.white,
+        foregroundColor: darkGreen,
+        elevation: 1,
       ),
 
       body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+
+            // PROPERTY IMAGE
             Stack(
               children: [
-                SizedBox(
-                  height: width * 0.65,
-                  width: double.infinity,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
                   child: imageUrl.isNotEmpty
                       ? Image.network(
                           imageUrl,
+                          width: double.infinity,
+                          height: 230,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) {
                             return imagePlaceholder();
@@ -106,301 +138,305 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                 ),
 
                 Positioned(
-                  top: 15,
-                  left: 15,
-                  child: propertyBadge(propertyType),
+                  top: 12,
+                  left: 12,
+                  child: propertyBadge(),
                 ),
 
-                Positioned(top: 15, right: 15, child: statusBadge(status)),
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: statusBadge(),
+                ),
               ],
             ),
 
-            Padding(
-              padding: EdgeInsets.all(width * 0.055),
+            const SizedBox(height: 20),
+
+            // TITLE
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 23,
+                fontWeight: FontWeight.bold,
+                color: darkGreen,
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            // LOCATION
+            Row(
+              children: [
+                Icon(
+                  Icons.location_on,
+                  color: green,
+                  size: 19,
+                ),
+                const SizedBox(width: 5),
+                Expanded(
+                  child: Text(
+                    location,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 15),
+
+            // PRICE
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
+                  const Text(
+                    'Property Price',
                     style: TextStyle(
-                      fontSize: width * 0.065,
+                      color: Colors.grey,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    'Rs. $price',
+                    style: TextStyle(
+                      color: green,
+                      fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: darkGreen,
                     ),
                   ),
-
-                  SizedBox(height: 12),
-
-                  Row(
-                    children: [
-                      Icon(Icons.location_on_outlined, color: green, size: 21),
-                      SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          location,
-                          style: TextStyle(
-                            color: Colors.blueGrey,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: 20),
-
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Property Price',
-                          style: TextStyle(
-                            color: Colors.blueGrey,
-                            fontSize: 13,
-                          ),
-                        ),
-                        SizedBox(height: 7),
-                        Text(
-                          'Rs. $price',
-                          style: TextStyle(
-                            color: green,
-                            fontSize: width * 0.065,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  SizedBox(height: 22),
-
-                  sectionTitle('Property Information'),
-
-                  SizedBox(height: 12),
-
-                  Container(
-                    padding: EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Column(
-                      children: [
-                        informationRow(
-                          Icons.home_work_outlined,
-                          'Property Type',
-                          propertyType,
-                        ),
-                        Divider(height: 22),
-
-                        informationRow(Icons.sell_outlined, 'Purpose', purpose),
-
-                        Divider(height: 22),
-
-                        informationRow(
-                          Icons.info_outline,
-                          'Availability',
-                          status.toUpperCase(),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  SizedBox(height: 22),
-
-                  sectionTitle('Description'),
-
-                  SizedBox(height: 10),
-
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Text(
-                      description,
-                      style: TextStyle(
-                        color: Colors.blueGrey,
-                        fontSize: 14,
-                        height: 1.6,
-                      ),
-                    ),
-                  ),
-
-                  SizedBox(height: 22),
-
-                  sectionTitle('Property Owner'),
-
-                  SizedBox(height: 12),
-
-                  ownerInformation(),
-
-                  SizedBox(height: 25),
-
-                  if (isOwner) ownerActions() else otherUserActions(),
-
-                  SizedBox(height: 30),
                 ],
               ),
             ),
+
+            const SizedBox(height: 20),
+
+            // PROPERTY INFORMATION
+            sectionTitle('Property Information'),
+
+            informationRow('Property Type', propertyType),
+            informationRow('Property Size', size),
+            informationRow('Listing Type', purpose),
+            informationRow('Status', status.toUpperCase()),
+
+            const SizedBox(height: 20),
+
+            // DESCRIPTION
+            sectionTitle('Description'),
+
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Text(
+                description,
+                style: const TextStyle(
+                  fontSize: 15,
+                  height: 1.6,
+                  color: Colors.black87,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // PROPERTY OWNER
+            sectionTitle('Property Owner'),
+
+            ownerInformation(),
+
+            const SizedBox(height: 25),
+
+            // ACTION BUTTONS
+            if (isOwner)
+              ownerActions()
+            else
+              otherUserActions(),
+
+            const SizedBox(height: 25),
           ],
         ),
       ),
     );
   }
 
+  // IMAGE PLACEHOLDER
   Widget imagePlaceholder() {
     return Container(
+      width: double.infinity,
+      height: 230,
       color: Colors.grey.shade200,
-      child: Center(
-        child: Icon(
-          Icons.image_not_supported_outlined,
-          size: 55,
-          color: Colors.grey,
-        ),
+      child: const Icon(
+        Icons.home_work,
+        size: 65,
+        color: Colors.grey,
       ),
     );
   }
 
-  Widget propertyBadge(String value) {
+  // PROPERTY PURPOSE BADGE
+  Widget propertyBadge() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 7,
+      ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: green,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        value,
-        style: TextStyle(
-          color: green,
-          fontWeight: FontWeight.bold,
-          fontSize: 12,
-        ),
-      ),
-    );
-  }
-
-  Widget statusBadge(String value) {
-    final available = value.toLowerCase() == 'available';
-
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(
-        color: available ? green : Colors.orange,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        value.toUpperCase(),
-        style: TextStyle(
+        purpose.isEmpty ? 'Property' : purpose,
+        style: const TextStyle(
           color: Colors.white,
           fontWeight: FontWeight.bold,
-          fontSize: 12,
         ),
       ),
     );
   }
 
-  Widget sectionTitle(String value) {
-    return Text(
-      value,
-      style: TextStyle(
-        color: darkGreen,
-        fontSize: 19,
-        fontWeight: FontWeight.bold,
+  // STATUS BADGE
+  Widget statusBadge() {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 7,
+      ),
+      decoration: BoxDecoration(
+        color: isAvailable ? Colors.green : Colors.red,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        status.toUpperCase(),
+        style: const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
 
-  Widget informationRow(IconData icon, String label, String value) {
-    return Row(
-      children: [
-        Icon(icon, color: green, size: 21),
-        SizedBox(width: 12),
-        Expanded(
-          child: Text(
+  // SECTION TITLE
+  Widget sectionTitle(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 19,
+          fontWeight: FontWeight.bold,
+          color: darkGreen,
+        ),
+      ),
+    );
+  }
+
+  // INFORMATION ROW
+  Widget informationRow(String label, String value) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
             label,
-            style: TextStyle(color: Colors.blueGrey, fontSize: 13),
-          ),
-        ),
-        Flexible(
-          child: Text(
-            value,
-            textAlign: TextAlign.end,
-            style: TextStyle(
-              color: darkGreen,
-              fontWeight: FontWeight.bold,
-              fontSize: 13,
+            style: const TextStyle(
+              color: Colors.grey,
+              fontSize: 14,
             ),
           ),
-        ),
-      ],
+          const SizedBox(width: 10),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: TextStyle(
+                color: darkGreen,
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
+  // OWNER INFORMATION FROM FIRESTORE
   Widget ownerInformation() {
     if (ownerId.isEmpty) {
-      return Text('Owner information not available.');
+      return const Text('Owner information unavailable.');
     }
 
-    return FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-      future: FirebaseFirestore.instance.collection('users').doc(ownerId).get(),
+    return FutureBuilder<DocumentSnapshot>(
+      future: FirebaseFirestore.instance
+          .collection('users')
+          .doc(ownerId)
+          .get(),
 
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(
+            child: CircularProgressIndicator(),
+          );
         }
 
-        if (!snapshot.hasData || !snapshot.data!.exists) {
-          return Text('Owner information not available.');
+        if (snapshot.hasError || !snapshot.hasData ||
+            !snapshot.data!.exists) {
+          return const Text('Owner information unavailable.');
         }
 
-        final ownerData = snapshot.data!.data() ?? {};
+        final ownerData =
+            snapshot.data!.data() as Map<String, dynamic>;
 
-        final ownerName = ownerData['name']?.toString() ?? 'Property Owner';
+        final ownerName =
+            ownerData['name']?.toString() ?? 'Unknown User';
 
         return Container(
-          padding: EdgeInsets.all(16),
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
             children: [
               CircleAvatar(
                 radius: 25,
-                backgroundColor: Color(0xFFE8F2EC),
-                child: Icon(Icons.person, color: green, size: 28),
+                backgroundColor: const Color(0xFFE8F2EC),
+                child: Icon(
+                  Icons.person,
+                  color: green,
+                  size: 28,
+                ),
               ),
-
-              SizedBox(width: 13),
-
+              const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      ownerName,
-                      style: TextStyle(
-                        color: darkGreen,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      'Property Owner',
-                      style: TextStyle(color: Colors.blueGrey, fontSize: 12),
-                    ),
-                  ],
+                child: Text(
+                  ownerName,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: darkGreen,
+                  ),
                 ),
               ),
             ],
@@ -410,82 +446,75 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
     );
   }
 
+  // OWNER ACTIONS
   Widget ownerActions() {
     if (!isAvailable) {
       return Container(
         width: double.infinity,
-        padding: EdgeInsets.all(15),
+        padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
-          color: Color(0xFFE8F2EC),
-          borderRadius: BorderRadius.circular(14),
+          color: Colors.orange.shade50,
+          borderRadius: BorderRadius.circular(12),
         ),
-        child: Text(
-          'Your property is ${status.toUpperCase()}.',
+        child: const Text(
+          'This property is no longer available.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: green, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
         ),
       );
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        sectionTitle('Manage Your Property'),
+    final isRent =
+        purpose.toLowerCase().contains('rent');
 
-        SizedBox(height: 12),
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: isLoading ? null : updatePropertyStatus,
 
-        SizedBox(
-          width: double.infinity,
-          height: 52,
-          child: ElevatedButton.icon(
-            onPressed: isLoading ? null : updatePropertyStatus,
-            icon: isLoading
-                ? SizedBox(
-                    height: 19,
-                    width: 19,
-                    child: CircularProgressIndicator(
-                      color: Colors.white,
-                      strokeWidth: 2,
-                    ),
-                  )
-                : Icon(Icons.check_circle_outline),
-
-            label: Text(
-              isLoading
-                  ? 'Updating...'
-                  : requiredStatus == 'sold'
-                  ? 'Mark as Sold Out'
-                  : 'Mark as Rented',
-            ),
-
-            style: ElevatedButton.styleFrom(
-              backgroundColor: green,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: green,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
           ),
         ),
-      ],
+
+        child: isLoading
+            ? const CircularProgressIndicator(
+                color: Colors.white,
+              )
+            : Text(
+                isRent ? 'Mark as Rented' : 'Mark as Sold Out',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+      ),
     );
   }
 
+  // OTHER USERS' ACTIONS
   Widget otherUserActions() {
     if (!isAvailable) {
       return Container(
         width: double.infinity,
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
-          color: Color(0xFFFFF1DF),
-          borderRadius: BorderRadius.circular(14),
+          color: Colors.red.shade50,
+          borderRadius: BorderRadius.circular(12),
         ),
-        child: Text(
+        child: const Text(
           'Sorry! This property is no longer available.',
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: Colors.deepOrange,
+            color: Colors.red,
             fontWeight: FontWeight.bold,
+            fontSize: 15,
           ),
         ),
       );
@@ -493,67 +522,82 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
 
     return SizedBox(
       width: double.infinity,
-      height: 52,
       child: ElevatedButton.icon(
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Chat screen navigation will be connected next.'),
-            ),
-          );
-        },
+        onPressed: isOpeningChat ? null : openChat,
 
-        icon: Icon(Icons.chat_outlined),
-        label: Text('Chat with Owner'),
+        icon: isOpeningChat
+            ? const SizedBox(
+                width: 18,
+                height: 18,
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                  strokeWidth: 2,
+                ),
+              )
+            : const Icon(Icons.chat),
+
+        label: Text(
+          isOpeningChat ? 'Opening Chat...' : 'Chat with Owner',
+        ),
 
         style: ElevatedButton.styleFrom(
           backgroundColor: green,
           foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 16),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
           ),
         ),
       ),
     );
   }
 
-  Future<void> updatePropertyStatus() async {
-    final newStatus = requiredStatus;
+  // OPEN CHAT WITH PROPERTY OWNER
+  Future<void> openChat() async {
+    if (ownerId.isEmpty || ownerId == currentUserId) {
+      return;
+    }
 
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: Text('Confirm Status'),
-          content: Text(
-            newStatus == 'sold'
-                ? 'Are you sure you want to mark this property as Sold Out?'
-                : 'Are you sure you want to mark this property as Rented?',
+    setState(() {
+      isOpeningChat = true;
+    });
+
+    try {
+      // Create a new conversation or get the existing one.
+      final chatId =
+          await chatService.createOrGetChat(ownerId);
+
+      if (!mounted) return;
+
+      // Navigate to ChatScreen.
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ChatScreen(
+            chatId: chatId,
+            otherUserId: ownerId,
           ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(dialogContext, false);
-              },
-              child: Text('Cancel'),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(dialogContext, true);
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: green,
-                foregroundColor: Colors.white,
-              ),
-              child: Text('Confirm'),
-            ),
-          ],
-        );
-      },
-    );
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
 
-    if (confirmed != true || !mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Unable to open chat: $e'),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          isOpeningChat = false;
+        });
+      }
+    }
+  }
 
+  // UPDATE PROPERTY STATUS
+  Future<void> updatePropertyStatus() async {
     setState(() {
       isLoading = true;
     });
@@ -562,37 +606,39 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
       await FirebaseFirestore.instance
           .collection('properties')
           .doc(widget.propertyId)
-          .update({'status': newStatus});
+          .update({
+        'status': requiredStatus,
+      });
 
       if (!mounted) return;
-
-      setState(() {
-        isLoading = false;
-      });
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            newStatus == 'sold'
-                ? 'Property marked as Sold Out.'
-                : 'Property marked as Rented.',
+            requiredStatus == 'rented'
+                ? 'Property marked as rented.'
+                : 'Property marked as sold out.',
           ),
-          backgroundColor: green,
         ),
       );
-    } catch (error) {
-      if (!mounted) return;
 
       setState(() {
         isLoading = false;
       });
 
+      Navigator.pop(context, true);
+    } catch (e) {
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Unable to update property: $error'),
-          backgroundColor: Colors.red,
+          content: Text('Unable to update property: $e'),
         ),
       );
+
+      setState(() {
+        isLoading = false;
+      });
     }
   }
 }

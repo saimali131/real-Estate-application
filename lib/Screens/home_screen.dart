@@ -139,7 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   property['type']?.toString() ??
                   property['propertyCategory']?.toString() ??
                   'Property';
-
+  
               return GestureDetector(
                 onTap: () {
                   Navigator.push(
@@ -303,9 +303,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ],
                             ),
-
                             const SizedBox(height: 10),
-
                             Text(
                               category,
                               style: const TextStyle(
